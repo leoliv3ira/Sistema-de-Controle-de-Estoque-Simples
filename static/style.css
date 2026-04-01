@@ -1,0 +1,29 @@
+body{
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    margin: 20px;
+}
+
+h1{
+    color: #333;
+}
+
+.sucesso{
+    color: black;
+    font-weight: bold;
+}
+
+.erro{
+    color: red;
+    font-weight: bold;
+}
+
+.editar{
+    background-color: orange;
+    color: white;
+}
+
+.excluir{
+    background-color: red;
+    color: white;
+}

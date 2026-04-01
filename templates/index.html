@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title> Controle de estoque</title>
+</head>
+
+<body>
+
+    <h1> Sistema de Controle de Estoque</h1>
+
+    <h2>Cadastrar Produtos</h2>
+
+    {% with mensagens = get_flashed_messages(with_categories=true) %}
+        {% if mensagens %}
+            <ul>
+                {% for categoria, msg in mensagens %}
+                    <li class="{{ categoria }}">{{ msg }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    {% endwith %}
+
+
+    <form method="POST">
+        <label>Nome do Produto:</label><br>
+        <input type="text" name="nome"><br><br>
+
+        <label>Quantidade:</label><br>
+        <input type="number" name="quantidade"><br><br>
+
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <h2>Lista de Produtos</h2>
+
+    <ul>
+        {% for produtos in produtos %}
+            <li>
+                ID: {{produtos[0] }}  |
+                Nome: {{produtos[1] }}  |
+                Quantidade: {{produtos[2] }}
+
+                 <a href="/editar/{{produtos[0] }}" >
+                    <button class="editar">Editar Item</button>
+                </a>
+
+                <a href="/deletar/{{produtos[0] }}" 
+                    onclick = "return confirm('Tem certeza que deseja excluir o produto')">
+                    <button class="excluir">Excluir Item</button>
+                </a>
+            </li>
+        {%endfor%}
+    </ul>
+
+</body>
+</html>

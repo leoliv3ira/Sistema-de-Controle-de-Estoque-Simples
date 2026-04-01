@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+     <link rel="stylesheet" href="{{ url_for('static', filename='style2.css') }}">
+    <title> Editar Produtos</title>
+</head>
+<body>
+
+    <h1>Editar Produto</h1>
+
+    <form method="POST">
+        <label>Nome:</label><br>
+        <input type="text" name="nome" value="{{produtos[1] }}"><br><br>
+
+        <label>Quantidade:</label><br>
+        <input type="number" name="quantidade" value="{{produtos[2] }}"><br><br>
+
+        <button type="submit">Salvar</button>
+    </form>
+
+    <br>
+    <a href="/">Voltar</a>
+
+</body>
+</html>
